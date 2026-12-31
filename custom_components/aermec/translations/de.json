@@ -1,0 +1,170 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Aermec-Anlage verbinden",
+        "description": "Adresse des Modbus-Gateways oder Modbus-Proxys.",
+        "data": {
+          "host": "IP-Adresse oder Hostname",
+          "port": "Port",
+          "unit_id": "Modbus-Geräteadresse",
+          "idu_count": "Anzahl der Innengeräte",
+          "scan_interval": "Abfrageintervall in Sekunden"
+        }
+      },
+      "reconfigure": {
+        "title": "Verbindung ändern",
+        "data": {
+          "host": "IP-Adresse oder Hostname",
+          "port": "Port",
+          "unit_id": "Modbus-Geräteadresse",
+          "idu_count": "Anzahl der Innengeräte",
+          "scan_interval": "Abfrageintervall in Sekunden"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Das Gateway antwortet nicht. Adresse und Port prüfen.",
+      "invalid_response": "Das Gateway antwortet, liefert aber keine gültigen Daten. Geräteadresse und Anzahl der Innengeräte prüfen."
+    },
+    "abort": {
+      "already_configured": "Diese Anlage ist bereits eingerichtet.",
+      "reconfigure_successful": "Die Verbindung wurde geändert."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "compressor": {
+        "name": "Kompressor"
+      },
+      "outdoor_problem": {
+        "name": "Störung Außengerät",
+        "state_attributes": {
+          "errors": {
+            "name": "Meldungen",
+            "state": {
+              "general_error": "Allgemeine Störung",
+              "gateway_communication": "Keine Verbindung zwischen Gateway und Gerät",
+              "four_way_valve": "Schutz Vierwegeventil",
+              "pressure_ratio": "Druckverhältnis ungewöhnlich",
+              "high_pressure": "Hochdruckschutz",
+              "high_pressure_2": "Hochdruckschutz 2",
+              "high_discharge_temp": "Heißgastemperatur zu hoch",
+              "overcurrent": "Überstromschutz",
+              "system_communication": "Kommunikationsstörung im System",
+              "outdoor_sensor": "Außentemperaturfühler",
+              "discharge_sensor_loose": "Heißgasfühler lose",
+              "high_pressure_sensor": "Hochdrucksensor",
+              "low_pressure_sensor": "Niederdrucksensor",
+              "discharge_sensor": "Heißgasfühler",
+              "capacity_mismatch": "Leistung der Geräte passt nicht zusammen",
+              "defrost_sensor": "Abtaufühler",
+              "subcooler_sensor": "Fühler Unterkühler",
+              "separator_sensor": "Fühler Flüssigkeitsabscheider",
+              "fan_board": "Lüfterplatine defekt",
+              "compressor_board": "Verdichterplatine defekt",
+              "compressor_operation": "Verdichterplatine arbeitet nicht richtig",
+              "compressor_voltage": "Verdichterplatine Spannungsschutz",
+              "fan_operation": "Lüfterplatine arbeitet nicht richtig",
+              "fan_voltage": "Lüfterplatine Spannungsschutz",
+              "module_1": "Störung Modul 1",
+              "module_2": "Störung Modul 2",
+              "module_3": "Störung Modul 3",
+              "module_4": "Störung Modul 4",
+              "high_pressure_too_low": "Hochdruck zu niedrig",
+              "low_discharge_temp": "Heißgastemperatur zu niedrig",
+              "pressure_sensor": "Drucksensor",
+              "other_error": "Sonstige Störung",
+              "unrecoverable": "Störung, Quittierung nötig",
+              "recoverable": "Störung, setzt sich selbst zurück"
+            }
+          }
+        }
+      },
+      "problem": {
+        "name": "Störung",
+        "state_attributes": {
+          "errors": {
+            "name": "Meldungen",
+            "state": {
+              "general_error": "Allgemeine Störung",
+              "gateway_communication": "Keine Verbindung zwischen Gateway und Gerät",
+              "unit_protection": "Schutzabschaltung Innengerät",
+              "fan_protection": "Schutzabschaltung Lüfter",
+              "water_full": "Kondensatwasser zu hoch",
+              "overcurrent": "Überstromschutz",
+              "freeze_protection": "Frostschutz",
+              "mode_conflict": "Betriebsart passt nicht zum Hauptgerät",
+              "circuit_board": "Platine defekt",
+              "temperature_sensor": "Temperaturfühler Innengerät",
+              "ambient_sensor": "Raumtemperaturfühler",
+              "inlet_pipe_sensor": "Rohrfühler Eingang",
+              "outlet_pipe_sensor": "Rohrfühler Ausgang",
+              "humidity_sensor": "Feuchtefühler",
+              "project_number_conflict": "Projektnummer doppelt vergeben",
+              "no_master": "Kein Hauptgerät festgelegt",
+              "unit_quantity": "Anzahl der Innengeräte stimmt nicht",
+              "not_registered": "Innengerät am Gateway nicht angemeldet"
+            }
+          }
+        }
+      }
+    },
+    "climate": {
+      "idu": {
+        "state_attributes": {
+          "fan_mode": {
+            "state": {
+              "medium_low": "Mittel-niedrig",
+              "medium_high": "Mittel-hoch",
+              "turbo": "Turbo"
+            }
+          }
+        }
+      }
+    },
+    "sensor": {
+      "current_temp": {
+        "name": "Ist Temperatur"
+      },
+      "target_temp": {
+        "name": "Solltemperatur"
+      },
+      "power_raw": {
+        "name": "Status"
+      },
+      "fan_speed": {
+        "name": "Lüfter",
+        "state": {
+          "stopped": "Steht",
+          "super_low": "Sehr niedrig",
+          "low": "Niedrig",
+          "medium_low": "Mittel-niedrig",
+          "medium": "Mittel",
+          "medium_high": "Mittel-hoch",
+          "high": "Hoch",
+          "super_high": "Sehr hoch",
+          "quiet_1": "Leise 1",
+          "quiet_2": "Leise 2",
+          "quiet_3": "Leise 3"
+        }
+      },
+      "outdoor_temp": {
+        "name": "Außentemperatur"
+      }
+    },
+    "switch": {
+      "power": {
+        "name": "Ein/Aus"
+      }
+    }
+  },
+  "exceptions": {
+    "update_failed": {
+      "message": "Die Anlage konnte nicht gelesen werden: {error}"
+    },
+    "write_failed": {
+      "message": "Innengerät {idu} hat den Befehl nicht angenommen: {error}"
+    }
+  }
+}

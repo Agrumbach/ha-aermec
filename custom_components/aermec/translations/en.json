@@ -1,0 +1,170 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect Aermec system",
+        "description": "Address of the Modbus gateway or Modbus proxy.",
+        "data": {
+          "host": "Host",
+          "port": "Port",
+          "unit_id": "Modbus device address",
+          "idu_count": "Number of indoor units",
+          "scan_interval": "Polling interval in seconds"
+        }
+      },
+      "reconfigure": {
+        "title": "Change connection",
+        "data": {
+          "host": "Host",
+          "port": "Port",
+          "unit_id": "Modbus device address",
+          "idu_count": "Number of indoor units",
+          "scan_interval": "Polling interval in seconds"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "The gateway does not respond. Check address and port.",
+      "invalid_response": "The gateway responds but returns no valid data. Check the device address and the number of indoor units."
+    },
+    "abort": {
+      "already_configured": "This system is already configured.",
+      "reconfigure_successful": "The connection was changed."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "compressor": {
+        "name": "Compressor"
+      },
+      "outdoor_problem": {
+        "name": "Outdoor unit problem",
+        "state_attributes": {
+          "errors": {
+            "name": "Errors",
+            "state": {
+              "general_error": "General error",
+              "gateway_communication": "No communication between gateway and unit",
+              "four_way_valve": "Four-way valve protection",
+              "pressure_ratio": "Abnormal pressure ratio",
+              "high_pressure": "High pressure protection",
+              "high_pressure_2": "High pressure protection 2",
+              "high_discharge_temp": "Discharge temperature too high",
+              "overcurrent": "Overcurrent protection",
+              "system_communication": "Communication error in the system",
+              "outdoor_sensor": "Outdoor temperature sensor",
+              "discharge_sensor_loose": "Discharge temperature sensor loose",
+              "high_pressure_sensor": "High pressure sensor",
+              "low_pressure_sensor": "Low pressure sensor",
+              "discharge_sensor": "Discharge temperature sensor",
+              "capacity_mismatch": "Unit capacities do not match",
+              "defrost_sensor": "Defrost sensor",
+              "subcooler_sensor": "Subcooler sensor",
+              "separator_sensor": "Gas-liquid separator sensor",
+              "fan_board": "Fan drive board failure",
+              "compressor_board": "Compressor drive board failure",
+              "compressor_operation": "Compressor drive malfunction",
+              "compressor_voltage": "Compressor drive voltage protection",
+              "fan_operation": "Fan drive malfunction",
+              "fan_voltage": "Fan drive voltage protection",
+              "module_1": "Module 1 error",
+              "module_2": "Module 2 error",
+              "module_3": "Module 3 error",
+              "module_4": "Module 4 error",
+              "high_pressure_too_low": "High pressure too low",
+              "low_discharge_temp": "Discharge temperature too low",
+              "pressure_sensor": "Pressure sensor",
+              "other_error": "Other error",
+              "unrecoverable": "Error, needs to be reset",
+              "recoverable": "Error, recovers by itself"
+            }
+          }
+        }
+      },
+      "problem": {
+        "name": "Problem",
+        "state_attributes": {
+          "errors": {
+            "name": "Errors",
+            "state": {
+              "general_error": "General error",
+              "gateway_communication": "No communication between gateway and unit",
+              "unit_protection": "Unit protection",
+              "fan_protection": "Fan protection",
+              "water_full": "Condensate level too high",
+              "overcurrent": "Overcurrent protection",
+              "freeze_protection": "Freeze protection",
+              "mode_conflict": "Mode conflicts with the master unit",
+              "circuit_board": "Circuit board failure",
+              "temperature_sensor": "Unit temperature sensor",
+              "ambient_sensor": "Ambient temperature sensor",
+              "inlet_pipe_sensor": "Inlet pipe sensor",
+              "outlet_pipe_sensor": "Outlet pipe sensor",
+              "humidity_sensor": "Humidity sensor",
+              "project_number_conflict": "Project number used twice",
+              "no_master": "No master unit defined",
+              "unit_quantity": "Number of indoor units does not match",
+              "not_registered": "Unit not registered at the gateway"
+            }
+          }
+        }
+      }
+    },
+    "climate": {
+      "idu": {
+        "state_attributes": {
+          "fan_mode": {
+            "state": {
+              "medium_low": "Medium low",
+              "medium_high": "Medium high",
+              "turbo": "Turbo"
+            }
+          }
+        }
+      }
+    },
+    "sensor": {
+      "current_temp": {
+        "name": "Current temperature"
+      },
+      "target_temp": {
+        "name": "Target temperature"
+      },
+      "power_raw": {
+        "name": "Status"
+      },
+      "fan_speed": {
+        "name": "Fan",
+        "state": {
+          "stopped": "Stopped",
+          "super_low": "Super low",
+          "low": "Low",
+          "medium_low": "Medium low",
+          "medium": "Medium",
+          "medium_high": "Medium high",
+          "high": "High",
+          "super_high": "Super high",
+          "quiet_1": "Quiet 1",
+          "quiet_2": "Quiet 2",
+          "quiet_3": "Quiet 3"
+        }
+      },
+      "outdoor_temp": {
+        "name": "Outdoor temperature"
+      }
+    },
+    "switch": {
+      "power": {
+        "name": "Power"
+      }
+    }
+  },
+  "exceptions": {
+    "update_failed": {
+      "message": "Reading the system failed: {error}"
+    },
+    "write_failed": {
+      "message": "Indoor unit {idu} did not accept the command: {error}"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+.env
+secrets.yaml
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Nur lokal: eigene Konfiguration, Herstellerunterlagen, Sicherungen
+modbus.yaml
+ModbusHeizung/
+backup/
+.claude/
